@@ -107,6 +107,29 @@ public class BasePage {
         return driver.findElement(locator);
     }
 
+    // --- Common Auth Actions (override in page-specific classes if needed) ---
+
+    public void login(By usernameLocator, By passwordLocator, By submitLocator,
+                      String username, String password) {
+        type(usernameLocator, username);
+        type(passwordLocator, password);
+        click(submitLocator);
+    }
+
+    public void logout(By logoutLocator) {
+        click(logoutLocator);
+    }
+
+    public void signIn(By signInLocator) {
+        click(signInLocator);
+    }
+
+    // --- File Upload ---
+
+    public void uploadFile(By fileInputLocator, String filePath) {
+        driver.findElement(fileInputLocator).sendKeys(filePath);
+    }
+
     // --- Debug ---
 
     /**

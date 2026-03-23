@@ -8,11 +8,25 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import com.miniproject.pages.GoogleHomePage;
+import com.miniproject.pages.GoogleResultsPage;
+
 import java.time.Duration;
 
 public class BaseTest {
 
     protected WebDriver driver;
+
+    protected GoogleHomePage openGoogleHome() {
+        GoogleHomePage homePage = new GoogleHomePage(driver);
+        homePage.open();
+        return homePage;
+    }
+
+    protected GoogleResultsPage searchGoogle(String query) {
+        GoogleHomePage homePage = openGoogleHome();
+        return homePage.searchFor(query);
+    }
 
     @BeforeMethod
     public void setUp() {
