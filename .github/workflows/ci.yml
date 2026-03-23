@@ -2,9 +2,9 @@ name: Selenium Tests CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, stage]
   pull_request:
-    branches: [main, master]
+    branches: [main, stage]
 
 jobs:
   smoke-tests:
@@ -48,6 +48,7 @@ jobs:
     name: Regression Tests
     runs-on: ubuntu-latest
     needs: smoke-tests
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout code
