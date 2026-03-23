@@ -1,0 +1,24 @@
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results (keep folder, ignore content)
+test-results/*
+!test-results/.gitkeep
+
+# Compiled
+*.class
+
+# Logs
+*.log
